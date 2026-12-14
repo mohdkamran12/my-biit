@@ -1,22 +1,31 @@
 {
   "family": "node-app-tasks",
   "networkMode": "awsvpc",
-  "executionRoleArn": "arn:aws:iam::550670296225:role/ecsTaskExecutionRole",
+  "requiresCompatibilities": ["FARGATE"],
+  "runtimePlatform": { "cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX" },
+  "cpu": "512",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::244695747982:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::244695747982:role/My-ECS-Task-Role",
   "containerDefinitions": [
     {
       "name": "node-web-app",
-      "image": "550670296225.dkr.ecr.ap-southeast-2.amazonaws.com/pseb-images:latest",
+      "image": "244695747982.dkr.ecr.ap-southeast-2.amazonaws.com/my-biit-app:latest",
       "essential": true,
       "portMappings": [
         {
-          "containerPort": 8080,
-          "hostPort": 8080,
+          "containerPort": 80,
           "protocol": "tcp"
         }
-      ]
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/my-biit",
+          "awslogs-region": "ap-southeast-2",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
     }
-  ],
-  "requiresCompatibilities": ["FARGATE"],
-  "cpu": "512",
-  "memory": "1024"
+  ]
 }

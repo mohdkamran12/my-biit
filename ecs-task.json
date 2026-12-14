@@ -4,7 +4,7 @@
   "requiresCompatibilities": ["FARGATE"],
   "runtimePlatform": { "cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX" },
   "cpu": "512",
-  "memory": "2048",
+  "memory": "1024",
   "executionRoleArn": "arn:aws:iam::244695747982:role/ecsTaskExecutionRole",
   "taskRoleArn": "arn:aws:iam::244695747982:role/My-ECS-Task-Role",
   "containerDefinitions": [
@@ -13,10 +13,7 @@
       "image": "244695747982.dkr.ecr.ap-southeast-2.amazonaws.com/my-biit-app:latest",
       "essential": true,
       "portMappings": [
-        {
-          "containerPort": 80,
-          "protocol": "tcp"
-        }
+        { "containerPort": 8080, "protocol": "tcp" }
       ],
       "logConfiguration": {
         "logDriver": "awslogs",

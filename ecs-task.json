@@ -5,7 +5,7 @@
   "taskRoleArn": "arn:aws:iam::244695747982:role/ECS-role-0039b607",
   "containerDefinitions": [
     {
-      "name": "node-web-app",
+      "name": "Myapp",
       "image": "244695747982.dkr.ecr.ap-southeast-2.amazonaws.com/my-biit-app:latest",
       "essential": true,
       "portMappings": [

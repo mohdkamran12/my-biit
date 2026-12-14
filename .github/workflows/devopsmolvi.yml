@@ -13,7 +13,7 @@ jobs:
 
       - name: Build the Docker Image
         run: |
-         docker build . --tag 550670296225.dkr.ecr.ap-southeast-2.amazonaws.com/pseb-images:latest
+         docker build . --tag 244695747982.dkr.ecr.ap-southeast-2.amazonaws.com/my-biit-app:latest
          
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v2
@@ -28,12 +28,12 @@ jobs:
 
       - name: Push the Image to AWS ECR
         run: |
-            docker push 550670296225.dkr.ecr.ap-southeast-2.amazonaws.com/pseb-images:latest
+            docker push 244695747982.dkr.ecr.ap-southeast-2.amazonaws.com/my-biit-app:latest
 
       - name: Revisions on ECS with Updated Docker Images
         uses: aws-actions/amazon-ecs-deploy-task-definition@v1
         with:
           task-definition: ecs-task.json
-          service: node-app-srv-1
-          cluster: node-app-dev
+          service: my-biit-service-xwwrxgbs
+          cluster: Mycluster01
           wait-for-service-stability: true        

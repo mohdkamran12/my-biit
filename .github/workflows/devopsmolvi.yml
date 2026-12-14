@@ -34,6 +34,6 @@ jobs:
         uses: aws-actions/amazon-ecs-deploy-task-definition@v1
         with:
           task-definition: ecs-task.json
-          service: my-biit-service-9acg1h9o
+          service: node-app-tasks-service-ceohiea8
           cluster: Mycluster01
           wait-for-service-stability: true        
